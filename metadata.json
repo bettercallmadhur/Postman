@@ -1,0 +1,6 @@
+{
+  "name": "Postman",
+  "description": "Connect. Communicate. Everywhere. Real-time private and group messaging, temporary status updates, call logs, and secure profiles with a premium minimal liquid glass UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

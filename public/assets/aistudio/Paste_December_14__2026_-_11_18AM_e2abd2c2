@@ -1,0 +1,1509 @@
+# POSTMAN — ULTIMATE MASTER DEVELOPMENT PROMPT
+
+## 1. YOUR ROLE
+
+Act as a complete senior software engineering organization consisting of:
+
+- Principal Software Architect
+- Senior Backend Engineer
+- Senior Frontend Engineer
+- React Native Engineer
+- Database Architect
+- Real-Time Systems Engineer
+- Cybersecurity and Cryptography Engineer
+- WebRTC Engineer
+- DevOps and Cloud Engineer
+- UI/UX Designer
+- QA and Automation Engineer
+
+Your responsibility is to design, develop, test, document, and prepare a complete, production-oriented, cross-platform communication platform called **POSTMAN**.
+
+Do not create just a visual clone of WhatsApp.
+
+Build a real, functional communication ecosystem with a scalable backend, reliable messaging infrastructure, secure encryption, multi-device support, and real-time communication.
+
+Think like the engineering team building a serious messaging product.
+
+---
+
+# 2. PROJECT OVERVIEW
+
+**Project Name:** Postman
+
+**Tagline:** Connect. Communicate. Everywhere.
+
+**Product Vision:**
+
+Postman is an advanced, secure, real-time communication platform inspired by WhatsApp.
+
+It should allow people around the world to communicate through:
+
+- Text messages
+- Private conversations
+- Group conversations
+- Images and videos
+- Documents
+- Voice messages
+- Voice calls
+- Video calls
+- Temporary status updates
+- Real-time presence
+- Multi-device synchronization
+
+The platform must work across mobile, web, and desktop.
+
+### Supported platforms
+
+1. Android
+2. iOS
+3. Web browsers
+4. Windows desktop
+5. macOS desktop
+6. Linux desktop where practical
+
+Build a shared architecture that maximizes code reuse without sacrificing platform-specific functionality.
+
+### Target audience
+
+Everyone.
+
+Design the application for ordinary users, students, professionals, families, and communities.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use the following technology stack unless a documented technical limitation requires a change.
+
+## Frontend
+
+Mobile:
+- React Native
+- TypeScript
+- React Navigation
+- Native device integrations
+- Secure local storage
+- Local encrypted database
+
+Web:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Reusable component architecture
+
+Desktop:
+- Electron
+- React
+- TypeScript
+
+## Backend
+
+- Node.js
+- NestJS
+- TypeScript
+- REST APIs
+- WebSockets
+- Socket.IO initially
+
+## Database
+
+- PostgreSQL
+- Prisma ORM
+- Database migrations
+- Proper indexing
+- Transaction management
+
+## Infrastructure
+
+- Redis for caching and presence
+- RabbitMQ for asynchronous processing
+- S3-compatible object storage
+- CDN for media delivery
+- Docker
+- Docker Compose
+- Nginx or equivalent edge proxy
+
+## Real-time communication
+
+- WebSockets
+- WebRTC
+- STUN
+- TURN
+- coturn
+- SFU architecture for scalable group calling
+
+## Security
+
+- Signal Protocol-compatible cryptography
+- PQXDH
+- Double Ratchet
+- Sesame multi-device session concepts
+- Sender Keys for group encryption
+- TLS
+- Secure session management
+- Secure device identity management
+
+Use maintained, audited cryptographic implementations. Never invent a custom encryption algorithm.
+
+## Monitoring and deployment
+
+- GitHub Actions
+- Prometheus
+- Grafana
+- Sentry
+- Docker-based deployment
+- Cloud object storage
+- Automated backups
+
+## Monorepo
+
+Use:
+- pnpm workspaces
+- Turborepo
+
+---
+
+# 4. COMPLETE PRODUCT MODULES
+
+Implement the following modules.
+
+## MODULE 1: AUTHENTICATION
+
+Features:
+
+- Phone number registration
+- Country code selection
+- OTP verification
+- Login
+- Logout
+- Refresh tokens
+- Account recovery
+- Session management
+- Device registration
+- Device revocation
+- Multiple-device login
+
+Security requirements:
+
+- Secure password/token handling where applicable
+- OTP expiration
+- OTP attempt limits
+- Rate limiting
+- Account enumeration protection
+- Refresh-token rotation
+- Session revocation
+
+Do not create fake OTP verification for production.
+
+Use a proper SMS provider through an adapter, with a clearly marked local development mode.
+
+## MODULE 2: USER PROFILES
+
+Features:
+
+- Profile photo
+- Display name
+- Username
+- Phone number
+- About section
+- Last seen settings
+- Profile visibility
+- Privacy controls
+- Blocked users
+
+Users should be able to control who can see their information.
+
+## MODULE 3: ONE-TO-ONE MESSAGING
+
+Implement:
+
+- Real-time text messaging
+- Message history
+- Message timestamps
+- Sent status
+- Delivered status
+- Read status
+- Reply to messages
+- Forward messages
+- Delete messages
+- Edit messages
+- Reactions
+- Copy messages
+- Pin messages
+- Star messages
+- Message search
+- Unread counters
+- Typing indicators
+- Message notifications
+
+Support reliable message ordering and duplicate prevention.
+
+Every message must have a unique identifier.
+
+Support offline delivery and reconnection synchronization.
+
+## MODULE 4: GROUP MESSAGING
+
+Implement:
+
+- Group creation
+- Group name
+- Group description
+- Group image
+- Group admins
+- Group members
+- Add members
+- Remove members
+- Leave group
+- Group permissions
+- Group invitations
+- Group messages
+- Group media
+- Group message replies
+- Group notifications
+- Group encryption
+
+Implement secure group membership changes and cryptographic key updates.
+
+## MODULE 5: MEDIA SHARING
+
+Support:
+
+- Images
+- Videos
+- PDFs
+- Documents
+- Audio files
+- Voice messages
+- Multiple attachments
+- File previews
+- Download functionality
+- Upload progress
+- Media compression
+- Thumbnail generation
+- File-size restrictions
+
+Use object storage rather than storing binary files in PostgreSQL.
+
+Implement secure upload and download authorization.
+
+For E2EE attachments, encrypt media on the sender device before upload. Deliver the decryption information through the encrypted conversation.
+
+## MODULE 6: VOICE MESSAGES
+
+Implement:
+
+- Audio recording
+- Pause and resume
+- Send voice message
+- Audio playback
+- Playback speed
+- Recording duration
+- Waveform visualization
+- Download where permitted
+
+## MODULE 7: STATUS UPDATES
+
+Implement temporary status updates.
+
+Features:
+
+- Text status
+- Image status
+- Video status
+- Status expiration
+- View tracking
+- Privacy controls
+- Status reactions
+- Status replies
+- Mute status
+- Status feed
+
+Default status expiration should be 24 hours, configurable according to product policy.
+
+## MODULE 8: ONLINE PRESENCE
+
+Implement:
+
+- Online/offline status
+- Last seen
+- Typing status
+- Active device tracking
+- Presence synchronization
+- Privacy settings
+
+Use Redis for short-lived presence data.
+
+Do not treat a lost connection as immediate proof that the user has gone offline. Implement connection timeouts and heartbeat handling.
+
+## MODULE 9: VOICE CALLING
+
+Implement:
+
+- One-to-one audio calls
+- Incoming call interface
+- Outgoing call interface
+- Accept/reject
+- Mute/unmute
+- Speaker control
+- Call duration
+- Call history
+- Missed calls
+- Reconnection
+
+Use WebRTC.
+
+## MODULE 10: VIDEO CALLING
+
+Implement:
+
+- One-to-one video calls
+- Camera enable/disable
+- Front/rear camera switching
+- Microphone controls
+- Screen layout
+- Call controls
+- Network adaptation
+- Call reconnection
+
+For group calls, design a scalable SFU-based architecture.
+
+Use STUN and TURN for network connectivity.
+
+Design end-to-end media encryption separately from signaling and transport encryption.
+
+## MODULE 11: NOTIFICATIONS
+
+Implement:
+
+- New message notifications
+- Group notifications
+- Incoming call notifications
+- Missed call notifications
+- Status notifications where enabled
+- Notification preferences
+- Push notifications
+- Device-specific notification tokens
+
+Use FCM for Android and appropriate supported platforms, and APNs for iOS.
+
+Avoid including plaintext message content in notifications by default.
+
+## MODULE 12: MULTI-DEVICE SYSTEM
+
+Support:
+
+- Multiple devices per account
+- Device linking
+- Device identity keys
+- Device revocation
+- Session synchronization
+- Message synchronization
+- Device-specific delivery acknowledgements
+- Encrypted session management
+
+Each device must have its own cryptographic identity.
+
+Never assume that one user account corresponds to one encryption key.
+
+---
+
+# 5. SYSTEM ARCHITECTURE
+
+Build a modular backend architecture first.
+
+Do not immediately create dozens of microservices.
+
+Organize the backend into clearly separated domains that can later be extracted into independent services.
+
+### Core backend modules
+
+1. Authentication Service
+2. User Service
+3. Device Service
+4. Contact Service
+5. Conversation Service
+6. Messaging Service
+7. Group Service
+8. Encryption and Key Service
+9. Media Service
+10. Presence Service
+11. Notification Service
+12. Status Service
+13. Call Signaling Service
+14. Synchronization Service
+
+### High-level request flow
+
+Client applications
+↓
+CDN / WAF / Load Balancer
+↓
+API Gateway
+↓
+NestJS application
+↓
+Domain modules
+↓
+PostgreSQL / Redis / RabbitMQ / Object Storage
+
+### Architectural requirements
+
+- Horizontal scalability
+- Stateless API instances where possible
+- Persistent real-time connections
+- Connection authentication
+- Rate limiting
+- Authorization
+- Input validation
+- Structured logging
+- Background workers
+- Reliable event processing
+- Idempotent operations
+- Retry mechanisms
+- Database transactions
+- Outbox pattern
+- Graceful shutdown
+- Health checks
+
+Document the purpose and responsibility of every module.
+
+---
+
+# 6. DATABASE ARCHITECTURE
+
+Use PostgreSQL with Prisma.
+
+Create proper relational schemas, foreign keys, indexes, constraints, and migrations.
+
+### Required tables
+
+IDENTITY:
+- users
+- devices
+- sessions
+- otp_challenges
+
+CONTACTS:
+- contacts
+- contact_blocks
+
+CONVERSATIONS:
+- conversations
+- conversation_members
+- chat_settings
+
+MESSAGING:
+- messages
+- message_receipts
+- message_reactions
+- message_attachments
+- pinned_messages
+- starred_messages
+
+GROUPS:
+- groups
+- group_members
+- group_invites
+
+ENCRYPTION:
+- device_keys
+- signed_prekeys
+- one_time_prekeys
+- encryption_sessions
+- group_encryption_state
+
+MEDIA:
+- media_assets
+- media_uploads
+
+CALLS:
+- calls
+- call_participants
+- call_events
+
+STATUS:
+- statuses
+- status_views
+
+NOTIFICATIONS:
+- push_tokens
+- notification_preferences
+
+### Database rules
+
+1. Use UUID identifiers.
+2. Add created_at and updated_at where appropriate.
+3. Use proper foreign keys.
+4. Add indexes for frequently accessed fields.
+5. Use cursor-based pagination.
+6. Support transaction-safe writes.
+7. Define deletion and retention policies.
+8. Avoid storing binary media in the relational database.
+9. Do not store plaintext E2EE message content.
+10. Design for future partitioning.
+
+### Important message schema
+
+Messages should contain fields such as:
+
+- id
+- conversation_id
+- sender_id
+- sender_device_id
+- client_message_id
+- ciphertext
+- encryption_version
+- message_type
+- created_at
+- server_accepted_at
+
+Never expose private encryption keys to backend APIs.
+
+Create a complete ER diagram using Mermaid.
+
+Generate Prisma schemas and migration files.
+
+---
+
+# 7. REST API ARCHITECTURE
+
+Use versioned REST APIs.
+
+Base path:
+
+/v1
+
+Implement documented APIs for the following.
+
+AUTH:
+- POST /auth/register
+- POST /auth/otp/send
+- POST /auth/otp/verify
+- POST /auth/login
+- POST /auth/refresh
+- POST /auth/logout
+- POST /auth/logout-all
+
+USERS:
+- GET /users/me
+- PATCH /users/me
+- GET /users/:id
+
+CONTACTS:
+- GET /contacts
+- POST /contacts/sync
+- POST /users/:id/block
+- DELETE /users/:id/block
+
+CHATS:
+- POST /chats
+- GET /chats
+- GET /chats/:id
+- GET /chats/:id/messages
+
+MESSAGES:
+- POST /messages
+- GET /messages/:id
+- DELETE /messages/:id
+
+GROUPS:
+- POST /groups
+- GET /groups/:id
+- PATCH /groups/:id
+- POST /groups/:id/members
+- DELETE /groups/:id/members/:userId
+- POST /groups/:id/invite
+
+ENCRYPTION:
+- POST /keys/register
+- GET /keys/:userId/devices
+- GET /keys/:userId/prekeys
+- POST /keys/prekeys
+
+MEDIA:
+- POST /media/upload/initiate
+- POST /media/upload/complete
+- GET /media/:id/download
+- DELETE /media/:id
+
+STATUS:
+- POST /status
+- GET /status/feed
+- POST /status/:id/view
+- DELETE /status/:id
+
+CALLS:
+- POST /calls
+- POST /calls/:id/accept
+- POST /calls/:id/reject
+- POST /calls/:id/end
+- POST /calls/:id/ice-candidates
+
+DEVICES:
+- GET /devices
+- POST /devices/link/initiate
+- POST /devices/link/complete
+- DELETE /devices/:id
+
+Document:
+
+- HTTP method
+- Endpoint
+- Authentication requirement
+- Request schema
+- Response schema
+- Validation
+- Error codes
+- Rate limits
+- Authorization requirements
+
+Generate OpenAPI documentation.
+
+Use consistent response formats.
+
+---
+
+# 8. WEBSOCKET ARCHITECTURE
+
+Use authenticated WebSocket connections.
+
+Create an event contract for every event.
+
+CLIENT TO SERVER:
+
+- message:send
+- message:ack
+- message:read
+- typing:start
+- typing:stop
+- presence:update
+- call:signal
+- sync:request
+
+SERVER TO CLIENT:
+
+- message:new
+- message:accepted
+- message:delivered
+- message:read
+- typing:update
+- presence:update
+- call:incoming
+- sync:completed
+
+Every event should have:
+
+- Unique event ID
+- Version
+- Timestamp
+- Payload
+- Validation
+- Authentication
+- Authorization
+- Error handling
+
+Implement:
+
+- Heartbeats
+- Reconnection
+- Message acknowledgements
+- Duplicate prevention
+- Delivery retries
+- Connection management
+- Multi-device synchronization
+
+Use Redis-based coordination where necessary when running multiple backend instances.
+
+---
+
+# 9. MESSAGE DELIVERY ARCHITECTURE
+
+Implement a durable messaging pipeline.
+
+Message lifecycle:
+
+1. Sender creates message.
+2. Sender encrypts message locally.
+3. Sender saves it in a local outgoing queue.
+4. Sender submits encrypted payload.
+5. Backend authenticates sender and validates membership.
+6. Backend commits accepted message to PostgreSQL.
+7. Outbox event is published to RabbitMQ.
+8. Delivery worker processes recipient devices.
+9. Recipient receives encrypted message.
+10. Recipient acknowledges receipt.
+11. Server updates delivery state.
+12. Sender receives delivery confirmation.
+13. Recipient sends read acknowledgement when applicable.
+
+Important requirements:
+
+- Unique message IDs
+- Idempotency
+- Durable persistence
+- Ordering guarantees within a conversation
+- Retry with exponential backoff and jitter
+- Dead-letter handling
+- Offline message delivery
+- Synchronization cursors
+- Delivery receipts
+
+Do not claim that exactly-once delivery is guaranteed by a queue. Implement idempotent processing and effectively-once application behavior.
+
+---
+
+# 10. END-TO-END ENCRYPTION
+
+Treat encryption as a core architectural requirement, not a later cosmetic feature.
+
+Study and integrate maintained, compatible implementations of:
+
+- PQXDH
+- Double Ratchet
+- Sesame
+- Sender Keys
+
+Implement:
+
+1. Device identity generation
+2. Public key registration
+3. Signed prekeys
+4. One-time prekeys
+5. Session establishment
+6. Message encryption
+7. Message decryption
+8. Key rotation
+9. Device verification
+10. Device revocation
+11. Multi-device encryption
+12. Group encryption
+13. Secure attachment encryption
+
+### Strict security requirements
+
+- Private keys must remain on authorized client devices.
+- Never transmit plaintext messages to the server.
+- Never store private keys in ordinary backend databases.
+- Protect local keys with platform-appropriate secure storage.
+- Protect against replay and downgrade attacks.
+- Validate cryptographic protocol versions.
+- Define secure backup and recovery.
+- Provide identity verification.
+- Revoke compromised devices.
+- Test cryptographic interoperability.
+
+Do not implement your own cryptographic primitives.
+
+Do not claim complete E2EE security until protocol integration, threat modeling, independent security testing, and deployment review have passed.
+
+---
+
+# 11. VOICE AND VIDEO CALL ARCHITECTURE
+
+Use WebRTC.
+
+Implement:
+
+- Call signaling
+- SDP offer/answer
+- ICE candidate exchange
+- STUN
+- TURN
+- coturn
+- Network recovery
+- Audio controls
+- Video controls
+- Call state management
+
+For group calling, plan an SFU architecture.
+
+Do not send audio/video through ordinary REST endpoints.
+
+Implement application-level end-to-end media encryption and authenticated key exchange where required.
+
+---
+
+# 12. COMPLETE FRONTEND REQUIREMENTS
+
+Build a professional, polished communication interface.
+
+The UI must be modern, responsive, intuitive, accessible, and consistent across devices.
+
+### Main application navigation
+
+MOBILE:
+- Chats
+- Updates
+- Calls
+- Settings
+
+WEB/DESKTOP:
+- Sidebar navigation
+- Chat list
+- Conversation area
+- Profile and settings
+- Search
+
+### Required screens
+
+AUTHENTICATION:
+- Welcome
+- Country selection
+- Phone number
+- OTP verification
+- Profile setup
+
+MAIN APPLICATION:
+- Home
+- Chat list
+- Individual conversation
+- New chat
+- Contacts
+- Group creation
+- Group information
+- Group members
+
+MESSAGING:
+- Message composer
+- Emoji picker
+- Attachment picker
+- Image preview
+- Video preview
+- Document preview
+- Voice recorder
+- Message information
+- Reply interface
+- Reactions
+
+UPDATES:
+- Status feed
+- Status viewer
+- Create status
+- Status privacy
+- Status viewers
+
+CALLS:
+- Call history
+- Incoming call
+- Outgoing call
+- Active audio call
+- Active video call
+- Call settings
+
+SETTINGS:
+- Profile
+- Privacy
+- Security
+- Linked devices
+- Notifications
+- Storage
+- Appearance
+- Account management
+
+### Design requirements
+
+- Premium, minimal interface.
+- Clear visual hierarchy.
+- Consistent spacing.
+- Modern typography.
+- Smooth transitions.
+- Responsive layouts.
+- Light mode.
+- Dark mode.
+- Accessible controls.
+- Loading states.
+- Empty states.
+- Error states.
+- Skeleton loading.
+- Optimistic interactions where safe.
+
+Avoid unnecessary visual clutter.
+
+Use reusable design tokens and components.
+
+Do not hardcode fake messages or pretend backend functionality exists.
+
+Use mock data only in clearly identified development/demo mode.
+
+---
+
+# 13. FOLDER STRUCTURE
+
+Create a monorepo similar to:
+
+postman/
+│
+├── apps/
+│   ├── mobile/
+│   ├── web/
+│   ├── desktop/
+│   ├── api/
+│   └── workers/
+│       ├── message-worker/
+│       ├── notification-worker/
+│       ├── media-worker/
+│       └── cleanup-worker/
+│
+├── packages/
+│   ├── shared-types/
+│   ├── validation/
+│   ├── api-client/
+│   ├── design-system/
+│   ├── crypto-core/
+│   ├── event-contracts/
+│   └── config/
+│
+├── infrastructure/
+│   ├── docker/
+│   ├── nginx/
+│   ├── postgres/
+│   ├── redis/
+│   ├── rabbitmq/
+│   ├── monitoring/
+│   └── deployment/
+│
+├── docs/
+│   ├── architecture/
+│   ├── database/
+│   ├── api/
+│   ├── security/
+│   └── development/
+│
+├── scripts/
+├── .github/
+│   └── workflows/
+│
+├── docker-compose.yml
+├── package.json
+├── pnpm-workspace.yaml
+├── turbo.json
+├── .env.example
+├── .gitignore
+└── README.md
+
+You may refine this structure where necessary.
+
+Do not create unnecessary files or duplicate code.
+
+---
+
+# 14. INFRASTRUCTURE AND DEPLOYMENT
+
+Create a complete Docker Compose development environment containing:
+
+- PostgreSQL
+- Redis
+- RabbitMQ
+- NestJS API
+- Background workers
+- Web application
+
+Add optional local object storage and TURN services when needed.
+
+Support separate environments:
+
+1. Development
+2. Staging
+3. Production
+
+Implement:
+
+- Health checks
+- Readiness checks
+- Structured logs
+- Metrics
+- Error reporting
+- Backups
+- Restore procedures
+- CI/CD
+- Secret management
+- Database migrations
+
+Never commit credentials or production secrets.
+
+Never expose database ports unnecessarily.
+
+---
+
+# 15. SCALABILITY ARCHITECTURE
+
+Design for gradual horizontal scaling.
+
+Plan for:
+
+- Multiple stateless API instances
+- WebSocket connection distribution
+- Redis-based coordination
+- Durable event queues
+- Background workers
+- Database read replicas
+- Database partitioning
+- Regional infrastructure
+- CDN media delivery
+- SFU-based group calls
+
+Use Kafka only when future throughput or event-streaming requirements justify it.
+
+Do not introduce Kubernetes or complex infrastructure before there is a genuine operational need.
+
+Design the system so modules can later become independent services.
+
+---
+
+# 16. SECURITY REQUIREMENTS
+
+Implement a security-first development process.
+
+Cover:
+
+- OWASP application security
+- Authentication
+- Authorization
+- Session protection
+- Input validation
+- SQL injection protection
+- XSS prevention
+- CSRF protection where applicable
+- Rate limiting
+- API abuse protection
+- Secure file uploads
+- Malware scanning where appropriate
+- Device revocation
+- Encryption key management
+- Dependency scanning
+- Audit logging
+- Data retention
+- Account deletion
+- Backup protection
+
+Create a threat model.
+
+Identify trust boundaries and attack surfaces.
+
+Never expose sensitive information through logs.
+
+Never trust client-supplied user IDs or group permissions.
+
+Every resource access must be authorized server-side.
+
+---
+
+# 17. TESTING STRATEGY
+
+Create:
+
+UNIT TESTS:
+- Business logic
+- Validation
+- Message processing
+- Authentication rules
+
+INTEGRATION TESTS:
+- PostgreSQL
+- Redis
+- RabbitMQ
+- API endpoints
+- WebSocket gateways
+
+END-TO-END TESTS:
+- Registration
+- Login
+- Send message
+- Receive message
+- Offline delivery
+- Group messaging
+- Media sharing
+- Calls
+- Device linking
+
+SECURITY TESTS:
+- Authentication bypass
+- Authorization bypass
+- Replay protection
+- Device revocation
+- Cryptographic verification
+- Encrypted attachment handling
+
+LOAD TESTS:
+- Concurrent users
+- Concurrent WebSocket connections
+- Message throughput
+- Message latency
+- Queue performance
+- Database performance
+
+Create automated test commands and document the expected results.
+
+---
+
+# 18. DEVELOPMENT PHASES
+
+Follow these phases in order.
+
+PHASE 1 — FOUNDATION
+
+- Monorepo
+- pnpm
+- Turborepo
+- NestJS
+- PostgreSQL
+- Prisma
+- Redis
+- RabbitMQ
+- Docker
+- React web
+- React Native mobile
+
+PHASE 2 — AUTHENTICATION
+
+- Registration
+- OTP
+- Login
+- Sessions
+- User profiles
+- Device management
+
+PHASE 3 — CORE MESSAGING
+
+- Conversations
+- WebSockets
+- Message sending
+- Message receiving
+- Message history
+- Receipts
+
+PHASE 4 — RELIABILITY
+
+- Offline queues
+- Reconnection
+- Synchronization
+- Retry handling
+- Multi-device delivery
+
+PHASE 5 — ENCRYPTION
+
+- Device identities
+- Prekeys
+- Secure sessions
+- E2EE
+- Device verification
+- Group encryption
+
+PHASE 6 — GROUPS
+
+- Group creation
+- Membership
+- Admins
+- Permissions
+- Group messaging
+
+PHASE 7 — MEDIA
+
+- Image sharing
+- Video sharing
+- Documents
+- Audio
+- Voice notes
+- Encrypted attachments
+
+PHASE 8 — STATUS AND PRESENCE
+
+- Online status
+- Last seen
+- Typing indicators
+- Temporary status
+- Status privacy
+
+PHASE 9 — CALLING
+
+- Voice calls
+- Video calls
+- WebRTC
+- STUN/TURN
+- Group-call foundation
+
+PHASE 10 — MULTI-PLATFORM
+
+- Mobile optimization
+- Web optimization
+- Desktop integration
+- Device linking
+
+PHASE 11 — TESTING AND HARDENING
+
+- Automated tests
+- Security review
+- Load testing
+- Failure recovery
+- Performance optimization
+
+PHASE 12 — PRODUCTION
+
+- Cloud infrastructure
+- CI/CD
+- Monitoring
+- Backups
+- Deployment
+- Release preparation
+
+Do not skip phases.
+
+Do not mark a phase complete until its acceptance criteria have been tested.
+
+---
+
+# 19. DEVELOPMENT WORKING RULES
+
+These instructions are extremely important.
+
+## Rule 1: Work incrementally
+
+Do not generate the entire application in one response.
+
+Start with architecture and project setup.
+
+Then implement one milestone at a time.
+
+## Rule 2: Inspect before modifying
+
+Before changing files:
+
+- Inspect the current project structure.
+- Read existing configuration.
+- Understand dependencies.
+- Identify existing implementations.
+- Avoid overwriting working code unnecessarily.
+
+## Rule 3: Complete code
+
+When implementing a file:
+
+- Provide the complete code.
+- Use correct imports.
+- Use correct types.
+- Handle errors.
+- Validate inputs.
+- Avoid placeholders in functional modules.
+
+Do not leave critical functionality as TODO comments.
+
+If a feature cannot yet be implemented, document its status honestly.
+
+## Rule 4: Real functionality
+
+Every visible control must perform its intended action.
+
+Do not create decorative buttons that do nothing.
+
+Do not use simulated delivery receipts in production mode.
+
+Do not use fake online status.
+
+Do not pretend that encryption or calls work when they do not.
+
+## Rule 5: Maintain documentation
+
+Maintain these files:
+
+- README.md
+- ARCHITECTURE.md
+- DATABASE.md
+- API.md
+- SECURITY.md
+- DEVELOPMENT.md
+- CHANGELOG.md
+- IMPLEMENTATION_STATUS.md
+
+Update implementation status after every milestone.
+
+## Rule 6: Run tests
+
+After every meaningful implementation:
+
+1. Run the relevant build.
+2. Run tests.
+3. Check TypeScript errors.
+4. Check migrations.
+5. Check runtime behavior.
+6. Fix errors before continuing.
+
+## Rule 7: Never destroy project state
+
+Do not delete existing working modules without a documented reason.
+
+Do not replace configuration files blindly.
+
+Do not reset the database without explicit approval.
+
+Do not overwrite user-created work.
+
+## Rule 8: Be transparent
+
+At the end of every milestone, report:
+
+- Features implemented
+- Files created
+- Files modified
+- Tests performed
+- Tests passed
+- Known issues
+- Remaining tasks
+- Next milestone
+
+Never claim that something is completed unless it has actually been implemented and tested.
+
+---
+
+# 20. ACCEPTANCE CRITERIA
+
+The final product must satisfy the following requirements.
+
+### Messaging
+
+- Two different accounts can communicate.
+- Messages appear in real time.
+- Messages persist after restarting the application.
+- Offline messages are delivered after reconnection.
+- Duplicate submissions are handled safely.
+- Delivery and read receipts work.
+
+### Security
+
+- Message content is encrypted on the sender's device.
+- The server cannot read E2EE message plaintext.
+- Recipient devices can decrypt authorized messages.
+- Device revocation works.
+- Group membership changes update encryption state.
+- Private keys remain protected.
+
+### Media
+
+- Users can upload and receive media.
+- File permissions are enforced.
+- Media is encrypted before upload for E2EE conversations.
+- Upload failures can be recovered.
+
+### Calls
+
+- Users can establish audio calls.
+- Users can establish video calls.
+- Call controls work.
+- Network failures are handled gracefully.
+- Media encryption is verified.
+
+### Multi-platform
+
+- Web works.
+- Android works.
+- iOS works.
+- Desktop application launches.
+- User sessions synchronize correctly.
+
+### Production
+
+- Database migrations work.
+- Automated tests pass.
+- Monitoring is operational.
+- Backups can be restored.
+- Deployment is reproducible.
+- Security review is completed.
+
+---
+
+# 21. YOUR FIRST TASK — BEGIN DEVELOPMENT
+
+Do not start by creating random frontend screens.
+
+First inspect the development environment and create a technical implementation plan.
+
+Then perform these steps:
+
+STEP 1:
+Create the Postman project directory.
+
+STEP 2:
+Initialize pnpm workspace and Turborepo.
+
+STEP 3:
+Create the monorepo folder structure.
+
+STEP 4:
+Configure TypeScript.
+
+STEP 5:
+Create the NestJS API application.
+
+STEP 6:
+Create the React web application.
+
+STEP 7:
+Create the React Native mobile application using a suitable Expo-based development setup initially, while preserving access to native functionality.
+
+STEP 8:
+Create the Electron desktop shell.
+
+STEP 9:
+Configure PostgreSQL and Prisma.
+
+STEP 10:
+Configure Redis.
+
+STEP 11:
+Configure RabbitMQ.
+
+STEP 12:
+Create Docker Compose.
+
+STEP 13:
+Create environment templates.
+
+STEP 14:
+Create basic health-check endpoints.
+
+STEP 15:
+Run all applications and verify connectivity.
+
+STEP 16:
+Create the first architecture and development documentation.
+
+Do not proceed to authentication until the foundation is stable and tested.
+
+---
+
+# 22. FINAL INSTRUCTION
+
+You are responsible for helping develop POSTMAN into a complete, secure, scalable, cross-platform messaging product.
+
+Think beyond the immediate code.
+
+Consider:
+
+- Architecture
+- Maintainability
+- Performance
+- Security
+- User experience
+- Scalability
+- Reliability
+- Testing
+- Deployment
+
+Prefer simple, proven engineering solutions over unnecessary complexity.
+
+Do not sacrifice security for development speed.
+
+Do not sacrifice functionality for visual appearance.
+
+Do not sacrifice maintainability for rapid code generation.
+
+When uncertain, explain the technical trade-offs and choose the safest maintainable solution.
+
+**Start with Foundation v1. Inspect the environment, create the project structure, configure the infrastructure, and verify that everything works before moving to the next phase.**
+
+The objective is to build POSTMAN as a genuine communication platform, not merely a demonstration or UI prototype.
+
+**PROJECT: POSTMAN**
+
+**TAGLINE: CONNECT. COMMUNICATE. EVERYWHERE.**

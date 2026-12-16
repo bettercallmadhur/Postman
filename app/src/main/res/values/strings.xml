@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Postman</string>
+    <string name="permission_mic_required_voice">Microphone permission is required to place or answer voice calls.</string>
+    <string name="permission_av_required_video">Microphone and camera permissions are required for video calls.</string>
+    <string name="permission_notifications_recommended">Enable notifications to receive incoming calls when Postman is in the background.</string>
+    <string name="permission_full_screen_intent_prompt">Allow full-screen incoming call alerts in Android Settings so calls ring over the lock screen.</string>
+    <string name="channel_incoming_calls_name">Incoming Calls</string>
+    <string name="channel_incoming_calls_desc">High-priority incoming voice and video call alerts</string>
+    <string name="channel_active_call_name">Active Call</string>
+    <string name="channel_active_call_desc">Ongoing voice or video call status and controls</string>
+    <string name="channel_missed_calls_name">Missed Calls</string>
+    <string name="channel_missed_calls_desc">Alerts for unanswered voice and video calls</string>
+    <string name="firebase_functions_region" translatable="false">us-central1</string>
+    <string name="call_backend_url" translatable="false"></string>
+</resources>

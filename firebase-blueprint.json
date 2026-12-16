@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account settings, privacy preferences, and PII isolated per owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "email": { "type": "string", "description": "Owner email address (PII, owner-only)." },
+        "phoneNumber": { "type": "string", "description": "Owner E.164 mobile number (PII, owner-only)." },
+        "phoneVerified": { "type": "boolean", "description": "Whether mobile number was authenticated via Firebase SMS OTP." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "username": { "type": "string", "description": "Unique lowercase handle without @." },
+        "about": { "type": "string", "description": "Short bio or status line." },
+        "avatarColor": { "type": "integer", "description": "Accent color index for avatar." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL or compact Base64 JPEG data URI." },
+        "readReceiptsEnabled": { "type": "boolean", "description": "Whether read receipts are sent." },
+        "showOnlineStatus": { "type": "boolean", "description": "Whether online presence is shared." },
+        "discoverable": { "type": "boolean", "description": "Whether user appears in directory search." },
+        "notificationsEnabled": { "type": "boolean", "description": "Whether in-app notifications are active." },
+        "blockedUserIds": { "type": "array", "description": "Bounded list of blocked user UIDs." },
+        "publicKeyFingerprint": { "type": "string", "description": "SHA-256 fingerprint of device E2EE identity key." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "username", "createdAt", "updatedAt"]
+    },
+    "DirectoryProfile": {
+      "title": "DirectoryProfile",
+      "description": "Non-PII public profile projection for discovering contacts by username or privacy-preserving mobile hash.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "username": { "type": "string", "description": "Public handle." },
+        "about": { "type": "string", "description": "Public about tagline." },
+        "avatarColor": { "type": "integer", "description": "Avatar tint index." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL or compact Base64 JPEG data URI." },
+        "phoneLookupHashes": { "type": "array", "description": "Privacy-preserving SHA-256 hashes of normalized mobile number for opt-in lookup without exposing raw PII." },
+        "discoverable": { "type": "boolean", "description": "Opt-in directory visibility flag." },
+        "online": { "type": "boolean", "description": "Real-time presence flag." },
+        "publicKeyFingerprint": { "type": "string", "description": "Safety number fingerprint." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "username", "discoverable", "online", "createdAt", "updatedAt"]
+    },
+    "LinkedDevice": {
+      "title": "LinkedDevice",
+      "description": "Per-device cryptographic identity and active session metadata.",
+      "type": "object",
+      "properties": {
+        "deviceName": { "type": "string", "description": "Human-readable Android device model." },
+        "platform": { "type": "string", "description": "Platform label (Android)." },
+        "publicKeyFingerprint": { "type": "string", "description": "Device EC P-256 SHA-256 fingerprint." },
+        "active": { "type": "boolean", "description": "Whether session is active." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["deviceName", "platform", "publicKeyFingerprint", "active", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-to-1 or group messaging thread with member/admin authorization.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["DIRECT", "GROUP"], "description": "Conversation kind." },
+        "title": { "type": "string", "description": "Group name or empty for direct chats." },
+        "description": { "type": "string", "description": "Optional group description." },
+        "memberUids": { "type": "array", "description": "Bounded participant UIDs." },
+        "adminUids": { "type": "array", "description": "Bounded admin UIDs." },
+        "participantNames": { "type": "object", "description": "Map of uid to displayName." },
+        "participantColors": { "type": "object", "description": "Map of uid to avatarColor index." },
+        "lastMessageText": { "type": "string", "description": "Preview of latest message." },
+        "lastMessageSenderId": { "type": "string", "description": "UID of latest message sender." },
+        "lastMessageType": { "type": "string", "enum": ["TEXT", "IMAGE", "VOICE", "DOCUMENT", "SYSTEM"], "description": "Kind of latest message." },
+        "typingUids": { "type": "array", "description": "UIDs currently typing." },
+        "pinnedMessageId": { "type": "string", "description": "Optional pinned message ID." },
+        "encrypted": { "type": "boolean", "description": "Whether E2EE badge is active." },
+        "createdBy": { "type": "string", "description": "Creator UID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["type", "memberUids", "adminUids", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a conversation with denormalized memberUids for low-latency security evaluation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "description": "Parent conversation ID." },
+        "senderId": { "type": "string", "description": "Author UID." },
+        "senderName": { "type": "string", "description": "Author display name." },
+        "memberUids": { "type": "array", "description": "Denormalized member UIDs from parent conversation." },
+        "text": { "type": "string", "description": "Message body or caption." },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "VOICE", "DOCUMENT", "SYSTEM"], "description": "Message content type." },
+        "mediaLabel": { "type": "string", "description": "Optional attachment filename or label." },
+        "mediaUri": { "type": "string", "description": "Optional cloud-synced compact Base64 data URI (image, voice note, or document) or media reference." },
+        "voiceDurationSec": { "type": "integer", "description": "Voice note duration in seconds." },
+        "replyToMessageId": { "type": "string", "description": "Optional replied message ID." },
+        "replyToPreview": { "type": "string", "description": "Optional replied message snippet." },
+        "replyToSender": { "type": "string", "description": "Optional replied sender name." },
+        "reactions": { "type": "object", "description": "Map of uid to emoji reaction." },
+        "readByUids": { "type": "array", "description": "UIDs who have read this message." },
+        "starredByUids": { "type": "array", "description": "UIDs who starred this message." },
+        "edited": { "type": "boolean", "description": "Whether message was edited." },
+        "deleted": { "type": "boolean", "description": "Soft-deleted flag." },
+        "clientMessageId": { "type": "string", "description": "Client-generated idempotency identifier." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["conversationId", "senderId", "senderName", "memberUids", "text", "messageType", "clientMessageId", "createdAt", "updatedAt"]
+    },
+    "StatusUpdate": {
+      "title": "StatusUpdate",
+      "description": "Temporary 24-hour status update with view tracking, reactions, and privacy controls.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "Creator UID." },
+        "authorName": { "type": "string", "description": "Creator display name." },
+        "authorAvatarColor": { "type": "integer", "description": "Avatar tint index." },
+        "text": { "type": "string", "description": "Status message text." },
+        "backgroundPreset": { "type": "integer", "description": "Gradient backdrop preset index." },
+        "audience": { "type": "string", "enum": ["PUBLIC", "PRIVATE"], "description": "Visibility audience." },
+        "viewerUids": { "type": "array", "description": "Bounded list of viewer UIDs." },
+        "reactions": { "type": "object", "description": "Map of uid to emoji." },
+        "expiresAtMillis": { "type": "integer", "description": "Epoch millis when status expires (24h default)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["authorId", "authorName", "text", "audience", "expiresAtMillis", "createdAt", "updatedAt"]
+    },
+    "FcmDeviceToken": {
+      "title": "FcmDeviceToken",
+      "description": "Owner-isolated Firebase Cloud Messaging token bound to a physical Android device.",
+      "type": "object",
+      "properties": {
+        "token": { "type": "string", "description": "FCM registration token." },
+        "deviceId": { "type": "string", "description": "Deterministic device identifier." },
+        "platform": { "type": "string", "enum": ["Android"], "description": "Client platform." },
+        "active": { "type": "boolean", "description": "Whether push delivery is active for this token." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of registration." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of refresh." }
+      },
+      "required": ["token", "deviceId", "platform", "active", "createdAt", "updatedAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "Server-managed real-time voice or video call record and call history entry.",
+      "type": "object",
+      "properties": {
+        "callId": { "type": "string", "description": "Unique Firestore call document identifier." },
+        "callerUid": { "type": "string", "description": "Initiating user UID." },
+        "receiverUid": { "type": "string", "description": "Recipient user UID." },
+        "callerName": { "type": "string", "description": "Initiating user display name." },
+        "receiverName": { "type": "string", "description": "Recipient user display name." },
+        "participantUids": { "type": "array", "description": "Two-element list containing callerUid and receiverUid." },
+        "conversationId": { "type": "string", "description": "1-to-1 conversation ID authorizing this call." },
+        "roomName": { "type": "string", "description": "Dedicated LiveKit room identifier." },
+        "callType": { "type": "string", "enum": ["VOICE", "VIDEO"], "description": "Call media type." },
+        "status": { "type": "string", "enum": ["ringing", "accepted", "rejected", "ended", "missed"], "description": "Server-enforced call lifecycle state." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of call initiation." },
+        "acceptedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when call was accepted." },
+        "endedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when call ended." },
+        "endedBy": { "type": "string", "description": "UID of participant who ended or rejected the call." },
+        "duration": { "type": "integer", "description": "Server-computed call duration in seconds." },
+        "endReason": { "type": "string", "description": "Reason call terminated (e.g. completed, rejected_by_receiver, no_answer_timeout)." },
+        "expiresAtMillis": { "type": "integer", "description": "Epoch millis after which unanswered ringing times out as missed." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest update." }
+      },
+      "required": ["callId", "callerUid", "receiverUid", "conversationId", "roomName", "participantUids", "callType", "status", "createdAt", "updatedAt"]
+    },
+    "CallE2eePublicKey": {
+      "title": "CallE2eePublicKey",
+      "description": "Ephemeral ECDH P-256 public key published per participant for LiveKit media E2EE key derivation (private and shared keys never leave client RAM).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Participant Firebase Auth UID." },
+        "callId": { "type": "string", "description": "Parent call session ID." },
+        "publicKey": { "type": "string", "description": "Base64-encoded X.509 SPKI EC P-256 ephemeral public key." },
+        "deviceFingerprint": { "type": "string", "description": "SHA-256 fingerprint of participant device identity key." },
+        "algorithm": { "type": "string", "enum": ["ECDH-P256-HKDF-SHA256"], "description": "Key agreement & derivation scheme." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of ephemeral key publication." }
+      },
+      "required": ["uid", "callId", "publicKey", "deviceFingerprint", "algorithm", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-isolated private account settings and PII."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/LinkedDevice" },
+      "description": "Owner-isolated registered devices and public key fingerprints."
+    },
+    "/users/{userId}/fcmTokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/FcmDeviceToken" },
+      "description": "Owner-isolated device FCM registration tokens."
+    },
+    "/directory/{userId}": {
+      "schema": { "$ref": "#/entities/DirectoryProfile" },
+      "description": "Public non-PII profile directory for opt-in user search and presence."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private 1-to-1 and group conversations scoped to memberUids."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a conversation with denormalized memberUids."
+    },
+    "/statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/StatusUpdate" },
+      "description": "Temporary 24-hour status updates with audience scoping."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "Server-managed call signaling sessions and call history readable only by participants."
+    },
+    "/calls/{callId}/e2eeKeys/{participantUid}": {
+      "schema": { "$ref": "#/entities/CallE2eePublicKey" },
+      "description": "Ephemeral per-call ECDH P-256 public keys for participant media E2EE negotiation."
+    }
+  }
+}
